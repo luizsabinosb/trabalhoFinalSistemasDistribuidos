@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  redis-master:
+    image: redis:latest
+    container_name: master
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+
+  redis-slave1:
+    image: redis:latest
+    container_name: slave1
+    command: ["redis-server", "--replicaof", "master", "6379"]
+    depends_on:
+      - redis-master
+
+  redis-slave2:
+    image: redis:latest
+    container_name: slave2
+    command: ["redis-server", "--replicaof", "master", "6379"]
+    depends_on:
+      - redis-master
